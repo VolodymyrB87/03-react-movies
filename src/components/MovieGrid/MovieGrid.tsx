@@ -1,11 +1,11 @@
 import type { Movie } from "../../types/movie";
 import css from "./MovieGrid.module.css";
 
-interface MovieProps {
+interface MovieGridProps {
   movies: Movie[];
   onSelect: (movie: Movie) => void;
 }
-export default function MovieGrid({ onSelect, movies }: MovieProps) {
+export default function MovieGrid({ onSelect, movies }: MovieGridProps) {
   return movies.length === 0 ? null : (
     <ul className={css.grid}>
       {movies.map((movie) => (

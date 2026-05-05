@@ -7,7 +7,7 @@ interface MoviesResponse {
 
 const token = import.meta.env.VITE_TMDB_TOKEN;
 
-export default async function fetchMovies(query: string) {
+export default async function fetchMovies(query: string): Promise<Movie[]> {
   const response = await axios.get<MoviesResponse>(
     "https://api.themoviedb.org/3/search/movie",
     {
@@ -20,7 +20,6 @@ export default async function fetchMovies(query: string) {
       },
     },
   );
-  console.log(response);
 
   return response.data.results;
 }

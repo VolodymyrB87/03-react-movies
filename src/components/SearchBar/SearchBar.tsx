@@ -1,13 +1,17 @@
 import styles from "./SearchBar.module.css";
-
+import { toast } from "react-hot-toast";
 interface SearchBarProps {
-  onSearch: (query: string) => void;
+  onSubmit: (query: string) => void;
 }
-export default function SearchBar({ onSearch }: SearchBarProps) {
+export default function SearchBar({ onSubmit }: SearchBarProps) {
   const handleSubmit = (formData: FormData) => {
     const query = formData.get("query") as string;
     const queryTrimed = query.trim();
-    if (queryTrimed.length > 0) onSearch(queryTrimed);
+    if (queryTrimed.length > 0) {
+      onSubmit(queryTrimed);
+    } else {
+      toast.error("Please enter your search query.");
+    }
   };
   return (
     <header className={styles.header}>

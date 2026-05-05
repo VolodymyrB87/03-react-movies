@@ -6,6 +6,7 @@ import MovieGrid from "../MovieGrid/MovieGrid";
 import MovieModal from "../MovieModal/MovieModal";
 import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
+import toast, { Toaster } from "react-hot-toast";
 
 export default function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -17,9 +18,13 @@ export default function App() {
     try {
       setLoading(true);
       setIsError(false);
+      setMovies([]);
       const moviesFromBack = await fetchMovies(query);
+      if (moviesFromBack.length === 0) {
+        toast("No movies found for your request.");
+        return;
+      }
       setMovies(moviesFromBack);
-      setLoading(false);
     } catch {
       setIsError(true);
     } finally {
@@ -28,7 +33,8 @@ export default function App() {
   };
   return (
     <>
-      <SearchBar onSearch={handleSearch} />
+      <Toaster />
+      <SearchBar onSubmit={handleSearch} />
       {loading && <Loader />}
       {isError ? (
         <ErrorMessage />
